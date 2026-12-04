@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portafolio - Carlos Adrian Alarcón Valencia</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="landing-modal.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
     <!-- FontAwesome para los íconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -12,90 +13,119 @@
 <body>
     <header class="hero">
         <div class="profile-img">
-            <!-- Espacio para tu foto -->
-            <img src="Perfil.jpeg" alt="Carlos Adrian">
+            <img src="Perfil.jpeg" alt="Carlos Adrian Alarcón Valencia">
         </div>
         <h1 class="glow-text">CARLOS ADRIAN ALARCÓN VALENCIA</h1>
         <h2>Desarrollador de Software | Estudiante de Ingeniería en IT2ID</h2>
     </header>
 
-    <section class="about section-dark">
-        <h3 class="section-title">Sobre mí</h3>
-        <p>
-            Soy estudiante de 4to cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas. Originario de Chiapas y me apasiona construir soluciones tecnológicas integrales. Disfruto creando bases de datos eficientes y desarrollando aplicaciones web y móviles escalables.
-        </p>
-    </section>
+    <main>
+        <section class="about section-dark">
+            <h3 class="section-title">Sobre mí</h3>
+            <p>
+                Soy estudiante de 4to cuatrimestre de Ingeniería en Tecnologías de la Información e Innovación Digital en la Universidad Politécnica de Chiapas. Originario de Chiapas y me apasiona construir soluciones tecnológicas integrales. Disfruto creando bases de datos eficientes y desarrollando aplicaciones web y móviles escalables.
+            </p>
+        </section>
 
-    <!-- Divisor estilo montaña/fuego -->
-    <div class="divider">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M0,50 L100,100 L200,20 L300,110 L400,40 L500,90 L600,10 L700,100 L800,30 L900,110 L1000,50 L1100,90 L1200,20 L1200,120 L0,120 Z" class="shape-fill"></path>
-            <path d="M0,50 L100,100 L200,20 L300,110 L400,40 L500,90 L600,10 L700,100 L800,30 L900,110 L1000,50 L1100,90 L1200,20" class="shape-stroke"></path>
-        </svg>
-    </div>
-
-    <section class="languages section-darker">
-        <h3 class="section-title">Lenguajes y Herramientas</h3>
-        <div class="grid-icons">
-            <div class="icon-box"><i class="fa-brands fa-cuttlefish"></i><span>C++</span></div>
-            <div class="icon-box"><i class="fa-brands fa-java"></i><span>Java</span></div>
-            <div class="icon-box"><i class="fa-brands fa-python"></i><span>Python</span></div>
-            <div class="icon-box"><i class="fa-brands fa-html5"></i><span>HTML/CSS</span></div>
-            <div class="icon-box"><i class="fa-brands fa-android"></i><span>Kotlin / Android</span></div>
-            <div class="icon-box"><i class="fa-solid fa-database"></i><span>MySQL</span></div>
-            <div class="icon-box"><i class="fa-brands fa-aws"></i><span>AWS EC2</span></div>
-            <div class="icon-box"><i class="fa-brands fa-linux"></i><span>Linux</span></div>
+        <!-- Divisor estilo montaña/fuego -->
+        <div class="divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,50 L100,100 L200,20 L300,110 L400,40 L500,90 L600,10 L700,100 L800,30 L900,110 L1000,50 L1100,90 L1200,20 L1200,120 L0,120 Z" class="shape-fill"></path>
+                <path d="M0,50 L100,100 L200,20 L300,110 L400,40 L500,90 L600,10 L700,100 L800,30 L900,110 L1000,50 L1100,90 L1200,20" class="shape-stroke"></path>
+            </svg>
         </div>
-    </section>
 
-    <div class="divider">
-        <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
-            <path d="M0,80 L150,20 L300,100 L450,40 L600,90 L750,10 L900,110 L1050,30 L1200,70 L1200,120 L0,120 Z" class="shape-fill"></path>
-            <path d="M0,80 L150,20 L300,100 L450,40 L600,90 L750,10 L900,110 L1050,30 L1200,70" class="shape-stroke"></path>
-        </svg>
-    </div>
+        <section class="languages section-darker">
+            <h3 class="section-title">Lenguajes y Herramientas</h3>
+            <div class="grid-icons">
+                <div class="icon-box"><i class="fa-brands fa-cuttlefish"></i><span>C++</span></div>
+                <div class="icon-box"><i class="fa-brands fa-java"></i><span>Java</span></div>
+                <div class="icon-box"><i class="fa-brands fa-python"></i><span>Python</span></div>
+                <div class="icon-box"><i class="fa-brands fa-html5"></i><span>HTML/CSS</span></div>
+                <div class="icon-box"><i class="fa-brands fa-android"></i><span>Kotlin / Android</span></div>
+                <div class="icon-box"><i class="fa-solid fa-database"></i><span>MySQL</span></div>
+                <div class="icon-box"><i class="fa-brands fa-aws"></i><span>AWS EC2</span></div>
+                <div class="icon-box"><i class="fa-brands fa-linux"></i><span>Linux</span></div>
+            </div>
+        </section>
 
-    <section class="projects section-dark">
-        <h3 class="section-title">Proyectos Destacados</h3>
-        <div class="project-list">
-            <div class="project-card">
-                <h4>Deco-One</h4>
-                <p>Plataforma web para decoradores de eventos. Diseño de esquemas de bases de datos, maquetación e integraciones de API para gestión de paquetes, inventario y reservas.</p>
-                <a href="#" class="btn-orange">Ver detalles &gt;</a>
-            </div>
-            <div class="project-card">
-                <h4>Monitor AWS EC2</h4>
-                <p>Script de automatización en Bash para servidores Ubuntu que monitorea recursos de hardware en tiempo real y envía alertas mediante un bot de Telegram.</p>
-                <a href="#" class="btn-orange">Ver detalles &gt;</a>
-            </div>
-            <div class="project-card">
-                <h4>API RESTful en Java</h4>
-                <p>Desarrollo backend utilizando Javalin, Maven y MySQL para gestionar registros departamentales con endpoints probados en Postman.</p>
-                <a href="#" class="btn-orange">Ver detalles &gt;</a>
-            </div>
-            <div class="project-card">
-                <h4>App de Estadística y Gemini AI</h4>
-                <p>Aplicación interactiva desarrollada en Python (Streamlit y Plotly) para evaluar pruebas de hipótesis estadísticas, integrando IA generativa.</p>
-                <a href="#" class="btn-orange">Ver detalles &gt;</a>
-            </div>
+        <div class="divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,80 L150,20 L300,100 L450,40 L600,90 L750,10 L900,110 L1050,30 L1200,70 L1200,120 L0,120 Z" class="shape-fill"></path>
+                <path d="M0,80 L150,20 L300,100 L450,40 L600,90 L750,10 L900,110 L1050,30 L1200,70" class="shape-stroke"></path>
+            </svg>
         </div>
-    </section>
+
+        <section class="projects section-dark">
+            <h3 class="section-title">Proyectos Destacados</h3>
+            <div id="projects-feed" class="project-list"></div>
+        </section>
+
+        <section class="projects section-dark">
+            <h3 class="section-title">Blog y Publicaciones</h3>
+            <div id="blog-feed" class="project-list"></div>
+        </section>
+    </main>
 
     <footer class="contact section-darker">
-    <h3 class="section-title">Información y Contacto</h3>
-    <div class="contact-info">
-        <div class="info-card">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <p>Universidad Politécnica de Chiapas</p>
+        <h3 class="section-title">Información y Contacto</h3>
+        <div class="contact-info">
+            <div class="info-card">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <p>Universidad Politécnica de Chiapas</p>
+            </div>
+            <div class="info-card">
+                <i class="fa-brands fa-github"></i>
+                <p><a href="https://github.com/carlosadrian00205-bit" target="_blank">github.com/carlosadrian00205-bit</a></p>
+            </div>
         </div>
-        <div class="info-card">
-            <i class="fa-brands fa-github"></i>
-            <p><a href="https://github.com/carlosadrian00205-bit" target="_blank">github.com/carlosadrian00205-bit</a></p>
-        </div>
-    </div>
-    <div class="social-links">
-        <a href="https://github.com/carlosadrian00205-bit" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
-    </div>
+        <nav class="social-links" aria-label="Redes sociales">
+            <a href="https://github.com/carlosadrian00205-bit" target="_blank" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        </nav>
     </footer>
+
+    <!-- Ventana Flotante (Modal) para "Ver más" de Proyectos -->
+    <div id="project-modal" class="project-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+        <div class="project-modal-dialog">
+            <button type="button" id="modal-close-btn" class="project-modal-close" aria-label="Cerrar ventana">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="project-modal-scroll">
+                <h2 id="modal-project-title" class="project-modal-title"></h2>
+
+                <!-- Imagen única o Carrusel intercambiable -->
+                <div id="modal-media-wrapper" class="modal-media-wrapper" hidden>
+                    <div class="carousel-stage">
+                        <button type="button" id="carousel-prev" class="carousel-btn prev" aria-label="Imagen anterior" hidden>
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <img id="modal-current-img" src="" alt="Imagen de referencia del proyecto">
+                        <button type="button" id="carousel-next" class="carousel-btn next" aria-label="Imagen siguiente" hidden>
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                        <span id="carousel-counter" class="carousel-counter" hidden>1 / 1</span>
+                    </div>
+                    <div id="carousel-dots" class="carousel-dots" hidden></div>
+                    <p id="modal-img-caption" class="modal-img-caption" hidden></p>
+                </div>
+
+                <!-- Descripción detallada del proyecto -->
+                <div class="project-modal-body">
+                    <h4 class="modal-section-label">Descripción del proyecto</h4>
+                    <div id="modal-project-desc" class="modal-project-desc"></div>
+                </div>
+
+                <div id="modal-project-actions" class="project-modal-actions" hidden>
+                    <a id="modal-project-link" href="#" target="_blank" rel="noopener" class="btn-orange">
+                        <i class="fa-brands fa-github"></i> Ver repositorio / enlace
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script al final del body -->
+    <script src="landing-sync.js"></script>
 </body>
 </html>

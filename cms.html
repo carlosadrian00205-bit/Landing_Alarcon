@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS - Centro de Control | Carlos Adrian</title>
+    <link rel="stylesheet" href="cms.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Pantalla de Acceso (Solo Contraseña) -->
+    <div id="login-overlay" class="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+        <form id="login-form" class="login-card">
+            <div class="login-avatar">
+                <img src="Perfil.jpeg" alt="Carlos Adrian" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="avatar-fallback">CA</span>
+            </div>
+            <h2 id="login-title">ACCESO AL CMS</h2>
+            <p class="login-subtitle">Panel privado de Carlos Adrian</p>
+
+            <div class="form-group">
+                <label for="login-password">Contraseña de administrador</label>
+                <div class="password-wrapper">
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Ingresa tu contraseña...">
+                    <button type="button" id="toggle-password" class="toggle-pwd-btn" title="Mostrar u ocultar contraseña">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <p id="login-error" class="login-error" hidden></p>
+
+            <button type="submit" class="btn-primary full-width">
+                <i class="fa-solid fa-lock-open"></i> Desbloquear Panel
+            </button>
+            <a href="index.html" class="login-back-link">&larr; Volver a la Landing Page</a>
+        </form>
+    </div>
+
+    <div class="cms-layout" id="cms-app" hidden>
+        <!-- Barra Lateral Semántica (Sin "Editor de Artículos" como opción independiente) -->
+        <aside class="sidebar">
+            <div class="admin-profile">
+                <div class="avatar">
+                    <img src="Perfil.jpeg" alt="Carlos Adrian" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="avatar-fallback">CA</span>
+                    <span class="status-dot" title="En línea"></span>
+                </div>
+                <div class="admin-info">
+                    <h2>CARLOS ADRIAN</h2>
+                    <p>Admin | Developer</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menú principal del CMS">
+                <button class="nav-item active" data-view="dashboard">
+                    <i class="fa-solid fa-chart-simple"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-view="posts">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Borradores &amp; Posts<small>Blog y Artículos</small></span>
+                </button>
+                <button class="nav-item" data-view="projects">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>Proyectos Destacados<small>Tarjetas y "Ver más"</small></span>
+                </button>
+                <button class="nav-item" data-view="api">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>API &amp; AWS<small>Conexión Backend</small></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="nav-link-external" target="_blank">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    <span>Ver Landing</span>
+                </a>
+                <button type="button" id="btn-logout" class="logout-btn" title="Cerrar sesión">
+                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                </button>
+            </div>
+        </aside>
+
+        <!-- Área Principal -->
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1 id="view-title">CENTRO DE CONTROL</h1>
+                    <p class="subtitle">Carlos Adrian Alarcón Valencia</p>
+                </div>
+                <div class="topbar-actions">
+                    <div class="server-pill" id="api-status-pill">
+                        <span>Modo Local</span>
+                        <span class="dot-green"></span>
+                    </div>
+                    <button class="btn-primary" id="btn-quick-new">
+                        <i class="fa-solid fa-plus"></i> Nuevo Borrador
+                    </button>
+                </div>
+            </header>
+
+            <!-- VISTA 1: DASHBOARD -->
+            <section id="view-dashboard" class="cms-view active">
+                <div class="kpi-grid">
+                    <article class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Visitas Totales</span>
+                            <i class="fa-solid fa-eye kpi-icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-visits">0</div>
+                        <p class="kpi-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Registradas desde la Landing</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Artículos Publicados</span>
+                            <i class="fa-solid fa-globe kpi-icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-published">0</div>
+                        <p class="kpi-sub">Visibles en el blog</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Borradores en Curso</span>
+                            <i class="fa-solid fa-file-lines kpi-icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-drafts">0</div>
+                        <p class="kpi-sub">Artículos y proyectos</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-header">
+                            <span>Proyectos Destacados</span>
+                            <i class="fa-solid fa-code kpi-icon"></i>
+                        </div>
+                        <div class="kpi-value" id="kpi-projects">0</div>
+                        <p class="kpi-sub">Publicados en tu portafolio</p>
+                    </article>
+                </div>
+
+                <!-- Gráfica de Tráfico -->
+                <article class="panel chart-panel">
+                    <div class="panel-header">
+                        <h3>Tráfico Real de la Landing Page</h3>
+                        <span class="badge-muted">Últimos 7 días</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </article>
+
+                <!-- Paneles Inferiores -->
+                <div class="bottom-grid">
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h3>Últimos Borradores y Publicaciones</h3>
+                            <button class="btn-outline-sm" data-goto="posts">Ver todos</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Título</th>
+                                        <th>Tipo</th>
+                                        <th>Estado</th>
+                                        <th>Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-posts-tbody"></tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <div class="panel-header">
+                            <h3>Actividad del Sistema</h3>
+                        </div>
+                        <ul class="activity-list" id="activity-log"></ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- VISTA 2: LISTA DE BORRADORES Y POSTS (Artículos + Acceso rápido a borradores de proyectos) -->
+            <section id="view-posts" class="cms-view">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div class="filter-tabs">
+                            <button class="filter-btn active" data-filter="all">Todos</button>
+                            <button class="filter-btn" data-filter="Borrador">Borradores</button>
+                            <button class="filter-btn" data-filter="Publicado">Publicados</button>
+                        </div>
+                        <button class="btn-primary" id="btn-posts-new">
+                            <i class="fa-solid fa-plus"></i> Añadir Artículo
+                        </button>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Título / Slug</th>
+                                    <th>Categoría</th>
+                                    <th>Imágenes</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-posts-tbody"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- VISTA 3: EDITOR DE ARTÍCULOS (Solo accesible al añadir o editar un artículo) -->
+            <section id="view-editor" class="cms-view">
+                <form id="post-form" class="editor-grid">
+                    <input type="hidden" id="post-id">
+
+                    <article class="panel editor-main">
+                        <div class="breadcrumbs">
+                            <button type="button" class="link-back" id="btn-back-to-posts">&larr; Volver a Borradores &amp; Posts</button>
+                            <span>/</span>
+                            <span id="editor-mode-label" class="accent-label">Nuevo Artículo</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-title">Título Principal (H1) *</label>
+                            <input type="text" id="post-title" required placeholder="Ej. Creación de un Monitor AWS EC2 con Telegram">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-excerpt">Extracto / Resumen (Opcional)</label>
+                            <textarea id="post-excerpt" rows="2" placeholder="Resumen breve de 1 a 2 líneas..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-content">Cuerpo del Artículo *</label>
+                            <div class="editor-toolbar">
+                                <button type="button" data-md="**texto**" title="Negrita"><i class="fa-solid fa-bold"></i></button>
+                                <button type="button" data-md="*texto*" title="Cursiva"><i class="fa-solid fa-italic"></i></button>
+                                <button type="button" data-md="## Subtítulo&#10;" title="Subtítulo"><i class="fa-solid fa-heading"></i></button>
+                                <button type="button" data-md="```&#10;código aquí&#10;```" title="Bloque de código"><i class="fa-solid fa-code"></i></button>
+                            </div>
+                            <textarea id="post-content" rows="10" required placeholder="Escribe aquí el contenido de tu publicación..."></textarea>
+                        </div>
+
+                        <!-- Galería de imágenes del artículo (se verán al final del texto) -->
+                        <div class="media-manager-box">
+                            <div class="media-manager-header">
+                                <div>
+                                    <h4><i class="fa-regular fa-images"></i> Imágenes del artículo</h4>
+                                    <small>Se mostrarán automáticamente al final del texto publicado.</small>
+                                </div>
+                                <label class="btn-outline-sm upload-label">
+                                    <i class="fa-solid fa-upload"></i> Subir desde PC
+                                    <input type="file" id="post-images-file" accept="image/*" multiple hidden>
+                                </label>
+                            </div>
+
+                            <div class="url-add-row">
+                                <input type="text" id="post-image-url-input" placeholder="O pega una ruta/URL de imagen (ej. img/captura.png)">
+                                <input type="text" id="post-image-caption-input" placeholder="Pie de foto (opcional)">
+                                <button type="button" id="btn-add-post-image-url" class="btn-outline-sm">Agregar</button>
+                            </div>
+
+                            <div id="post-images-preview" class="media-items-list"></div>
+                        </div>
+                    </article>
+
+                    <aside class="editor-meta">
+                        <article class="panel">
+                            <h3>Publicación</h3>
+                            <div class="form-group">
+                                <label for="post-status">Estado</label>
+                                <select id="post-status">
+                                    <option value="Borrador">Borrador (Privado)</option>
+                                    <option value="Publicado">Publicado (Visible en Landing)</option>
+                                </select>
+                            </div>
+                            <div class="editor-buttons">
+                                <button type="submit" class="btn-primary full-width">
+                                    <i class="fa-solid fa-floppy-disk"></i> Guardar Artículo
+                                </button>
+                                <button type="button" id="btn-cancel-edit" class="btn-outline full-width">
+                                    Cancelar
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Metadatos</h3>
+                            <div class="form-group">
+                                <label for="post-slug">URL Amigable (Slug)</label>
+                                <input type="text" id="post-slug" placeholder="monitor-aws-ec2-telegram">
+                            </div>
+                            <div class="form-group">
+                                <label for="post-category">Categoría</label>
+                                <select id="post-category">
+                                    <option value="Desarrollo Web">Desarrollo Web</option>
+                                    <option value="Infraestructura / Linux">Infraestructura / Linux</option>
+                                    <option value="Backend / APIs">Backend / APIs</option>
+                                    <option value="Bases de Datos">Bases de Datos</option>
+                                    <option value="Proyectos Universitarios">Proyectos Universitarios</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="post-author">Autor</label>
+                                <input type="text" id="post-author" value="Carlos Adrian Alarcón Valencia">
+                            </div>
+                        </article>
+                    </aside>
+                </form>
+            </section>
+
+            <!-- VISTA 4: LISTA DE PROYECTOS DESTACADOS -->
+            <section id="view-projects" class="cms-view">
+                <article class="panel">
+                    <div class="panel-header">
+                        <div class="filter-tabs">
+                            <button class="proj-filter-btn active" data-proj-filter="all">Todos</button>
+                            <button class="proj-filter-btn" data-proj-filter="Publicado">Publicados</button>
+                            <button class="proj-filter-btn" data-proj-filter="Borrador">Borradores</button>
+                        </div>
+                        <button class="btn-primary" id="btn-new-project">
+                            <i class="fa-solid fa-plus"></i> Nuevo Proyecto
+                        </button>
+                    </div>
+                    <div id="projects-list-container" class="cards-stack"></div>
+                </article>
+            </section>
+
+            <!-- VISTA 5: EDITOR DE PROYECTO (Tarjeta Destacada + Plantilla "Ver más" por separado) -->
+            <section id="view-project-editor" class="cms-view">
+                <form id="project-editor-form">
+                    <input type="hidden" id="proj-id">
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div class="breadcrumbs" style="margin-bottom:0;">
+                                <button type="button" class="link-back" id="btn-back-to-projects">&larr; Volver a Proyectos</button>
+                                <span>/</span>
+                                <span id="proj-editor-mode-label" class="accent-label">Nuevo Proyecto</span>
+                            </div>
+                            <div class="editor-mode-tabs">
+                                <button type="button" class="mode-tab active" data-proj-tab="card">
+                                    <i class="fa-regular fa-id-card"></i> 1. Tarjeta Destacada
+                                </button>
+                                <button type="button" class="mode-tab" data-proj-tab="vermas">
+                                    <i class="fa-solid fa-window-maximize"></i> 2. Plantilla "Ver más"
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA 1: TARJETA DEL PROYECTO DESTACADO -->
+                        <div id="proj-tab-card" class="proj-tab-panel active">
+                            <p class="helper-text" style="margin-top:0;">
+                                Esta es la vista previa que aparece en la sección <strong>Proyectos Destacados</strong> de tu Landing Page.
+                            </p>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="proj-title">Título del Proyecto *</label>
+                                    <input type="text" id="proj-title" required placeholder="Ej. Deco-One">
+                                </div>
+                                <div class="form-group">
+                                    <label for="proj-status">Estado de publicación</label>
+                                    <select id="proj-status">
+                                        <option value="Publicado">Publicado (Visible en Landing)</option>
+                                        <option value="Borrador">Borrador (Oculto)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="proj-desc">Resumen corto de la tarjeta *</label>
+                                <textarea id="proj-desc" rows="3" required placeholder="Texto breve que aparecerá en la tarjeta principal..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="proj-url">Enlace a repositorio o demo (Opcional)</label>
+                                <input type="url" id="proj-url" placeholder="https://github.com/carlosadrian00205-bit">
+                            </div>
+                        </div>
+
+                        <!-- PESTAÑA 2: PLANTILLA "VER MÁS" (VENTANA FLOTANTE + CARRUSEL) -->
+                        <div id="proj-tab-vermas" class="proj-tab-panel">
+                            <p class="helper-text" style="margin-top:0;">
+                                Configura lo que verá el visitante al presionar <strong>Ver más</strong>. Se abrirá como una ventana flotante con scroll. Si agregas <strong>2 o más imágenes</strong>, se mostrarán automáticamente como un <strong>carrusel intercambiable</strong>.
+                            </p>
+
+                            <div class="form-group">
+                                <label for="proj-detail-title">Título en la ventana "Ver más"</label>
+                                <input type="text" id="proj-detail-title" placeholder="Si lo dejas vacío, se usa el título principal del proyecto">
+                            </div>
+
+                            <!-- Gestor de Imágenes de Referencia + Descripción por imagen -->
+                            <div class="media-manager-box">
+                                <div class="media-manager-header">
+                                    <div>
+                                        <h4><i class="fa-solid fa-images"></i> Imágenes de referencia y su descripción</h4>
+                                        <small>Sube 1 imagen fija o varias para activar el carrusel. Cada imagen tiene su propia descripción.</small>
+                                    </div>
+                                    <label class="btn-outline-sm upload-label">
+                                        <i class="fa-solid fa-upload"></i> Subir imágenes
+                                        <input type="file" id="proj-images-file" accept="image/*" multiple hidden>
+                                    </label>
+                                </div>
+
+                                <div class="url-add-row">
+                                    <input type="text" id="proj-image-url-input" placeholder="O pega una URL / ruta local (ej. img/deco-one.png)">
+                                    <input type="text" id="proj-image-caption-input" placeholder="Descripción de esta imagen...">
+                                    <button type="button" id="btn-add-proj-image-url" class="btn-outline-sm">Agregar</button>
+                                </div>
+
+                                <div id="proj-images-preview" class="media-items-list"></div>
+                            </div>
+
+                            <div class="form-group" style="margin-top:18px;">
+                                <label for="proj-full-desc">Descripción completa del proyecto (debajo de la imagen)</label>
+                                <textarea id="proj-full-desc" rows="8" placeholder="Explica arquitectura, tecnologías utilizadas, retos resueltos y resultados del proyecto..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="editor-footer-actions">
+                            <button type="button" id="btn-cancel-project" class="btn-outline">Cancelar</button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fa-solid fa-floppy-disk"></i> Guardar Proyecto y "Ver más"
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- VISTA 6: CONFIGURACIÓN DE API Y EXPORTACIÓN -->
+            <section id="view-api" class="cms-view">
+                <div class="projects-cms-grid">
+                    <article class="panel">
+                        <h3>Conexión a Backend (AWS EC2)</h3>
+                        <p class="helper-text">
+                            Si sirves la página desde tu servidor EC2, el sistema se conecta automáticamente a <code>/api</code>. También puedes escribir una URL personalizada si tu frontend está en otro dominio:
+                        </p>
+                        <div class="form-group">
+                            <label for="api-url-input">URL Base de la API</label>
+                            <input type="text" id="api-url-input" placeholder="Ej. http://TU-IP-EC2:5000/api o /api">
+                        </div>
+                        <button type="button" id="btn-save-api" class="btn-primary">Guardar y Reconectar</button>
+                    </article>
+
+                    <article class="panel">
+                        <h3>Respaldo y Exportación JSON</h3>
+                        <p class="helper-text">
+                            Descarga tus artículos, proyectos e imágenes en formato <code>.json</code> para respaldarlos o migrarlos después a Firebase.
+                        </p>
+                        <div class="action-row">
+                            <button type="button" id="btn-export-json" class="btn-primary">
+                                <i class="fa-solid fa-download"></i> Exportar JSON
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="cms.js"></script>
+</body>
+</html>
